@@ -1,4 +1,4 @@
-FROM node:18-alpine
+FROM node:20.9-alpine
 
 WORKDIR /app
 
@@ -7,6 +7,6 @@ COPY package.json .
 
 RUN yarn install
 
-EXPOSE 4173
+EXPOSE 80
 
-CMD yarn preview --host=0.0.0.0
+CMD ["npx", "serve", "-s", "dist", "-l", "80"]
